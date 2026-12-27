@@ -1,4 +1,5 @@
 import Banner from "../components/Banner";
+import Friends from "../components/friends/Friends";
 import FriendsInterections from "../ui/FriendsInterections";
 
 const Home = () => {
@@ -10,6 +11,8 @@ const Home = () => {
       <div className="mt-10">
         <FriendsInterections />
       </div>
+
+      <Friends />
     </div>
   );
 };
