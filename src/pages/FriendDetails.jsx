@@ -8,7 +8,7 @@ import {
 import { useParams } from "react-router";
 import { TimelineContex } from "../context/TimelineContex";
 
-const friendsPromise = fetch("friends.json").then((res) => res.json());
+const friendsPromise = fetch("/friends.json").then((res) => res.json());
 
 const FriendDetails = () => {
   const friends = use(friendsPromise);

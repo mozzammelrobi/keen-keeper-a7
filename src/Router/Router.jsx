@@ -3,6 +3,7 @@ import MainLayout from "../layout/MainLayout";
 import Home from "../pages/Home";
 import FriendDetails from "../pages/FriendDetails";
 import Timeline from "../pages/Timeline";
+import ErrorPage from "../components/ErrorPage";
 
 export const router = createBrowserRouter([
   {
@@ -23,5 +24,7 @@ export const router = createBrowserRouter([
       },
       
     ],
+    errorElement: <ErrorPage />,
+    
   },
 ]);

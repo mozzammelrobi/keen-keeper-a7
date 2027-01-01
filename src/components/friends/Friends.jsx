@@ -1,7 +1,7 @@
 import { use } from "react";
 import FriendsCard from "../friendsCard/FriendsCard";
 
-const friendsPromise = fetch("friends.json").then((res) => res.json());
+const friendsPromise = fetch("/friends.json").then((res) => res.json());
 
 const Friends = () => {
   const friends = use(friendsPromise);
