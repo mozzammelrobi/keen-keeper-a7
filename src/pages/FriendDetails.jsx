@@ -1,4 +1,4 @@
-import { use } from "react";
+import { use, useContext, useState } from "react";
 import { LuMessageSquareMore, LuPhoneCall, LuVideo } from "react-icons/lu";
 import {
   RiArchiveLine,
@@ -6,6 +6,7 @@ import {
   RiNotificationSnoozeLine,
 } from "react-icons/ri";
 import { useParams } from "react-router";
+import { TimelineContex } from "../context/TimelineContex";
 
 const friendsPromise = fetch("friends.json").then((res) => res.json());
 
@@ -15,8 +16,18 @@ const FriendDetails = () => {
 
   const theFriend = friends.find((frind) => frind.id === Number(ID));
 
-  const { name, days_since_contact, goal, email, status, next_due_date } =
-    theFriend;
+  const {
+    name,
+    days_since_contact,
+    picture,
+    goal,
+    email,
+    status,
+    next_due_date,
+  } = theFriend;
+
+  const { handleCallFriend, handleTextFriend, handleVideoFriend } =
+    useContext(TimelineContex);
 
   return (
     <div className="min-h-screen bg-[#f8fafc] px-4 py-16">
@@ -25,8 +36,8 @@ const FriendDetails = () => {
         <div className="space-y-4">
           <div className="flex flex-col items-center rounded-lg bg-white p-6 text-center shadow-sm">
             <img
-              src="https://i.pravatar.cc/160?img=12"
-              alt="Emma Wilson"
+              src={picture}
+              alt={name}
               className="h-20 w-20 rounded-full object-cover"
             />
             <h2 className="mt-3 text-xl font-semibold text-[#1f2937]">
@@ -114,6 +125,7 @@ const FriendDetails = () => {
             </h3>
             <div className="mt-4 grid grid-cols-3 gap-4">
               <button
+                onClick={() => handleCallFriend(theFriend)}
                 type="button"
                 className="btn h-24 flex-col gap-2 border border-[#e9e9e9] bg-[#f8fafc] text-lg font-normal text-[#1f2937] shadow-none"
               >
@@ -121,6 +133,7 @@ const FriendDetails = () => {
                 Call
               </button>
               <button
+                onClick={() => handleTextFriend(theFriend)}
                 type="button"
                 className="btn h-24 flex-col gap-2 border border-[#e9e9e9] bg-[#f8fafc] text-lg font-normal text-[#1f2937] shadow-none"
               >
@@ -128,6 +141,7 @@ const FriendDetails = () => {
                 Text
               </button>
               <button
+                onClick={() => handleVideoFriend(theFriend)}
                 type="button"
                 className="btn h-24 flex-col gap-2 border border-[#e9e9e9] bg-[#f8fafc] text-lg font-normal text-[#1f2937] shadow-none"
               >

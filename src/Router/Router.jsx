@@ -2,6 +2,7 @@ import { createBrowserRouter } from "react-router";
 import MainLayout from "../layout/MainLayout";
 import Home from "../pages/Home";
 import FriendDetails from "../pages/FriendDetails";
+import Timeline from "../pages/Timeline";
 
 export const router = createBrowserRouter([
   {
@@ -16,6 +17,11 @@ export const router = createBrowserRouter([
         path: "friendDetails/:ID",
         element: <FriendDetails />,
       },
+      {
+        path: '/timeline',
+        element: <Timeline />,
+      },
+      
     ],
   },
 ]);

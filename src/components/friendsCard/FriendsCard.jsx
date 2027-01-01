@@ -1,16 +1,16 @@
 import { Link } from "react-router";
 
 const FriendsCard = ({ friend }) => {
-  const { id, name, days_since_contact, status } = friend;
+  const { id, name, days_since_contact, status,picture } = friend;
   return (
     <Link
       to={`/friendDetails/${id}`}
-      className="card w-full max-w-[258px] rounded-lg bg-white shadow-md"
+      className="card w-full max-w-64.5 rounded-lg bg-white shadow-md"
     >
       <div className="card-body items-center gap-0 p-6 text-center">
         <img
-          src="https://i.pravatar.cc/160?img=47"
-          alt="David Kim"
+          src={picture}
+          alt={name}
           className="h-20 w-20 rounded-full object-cover"
         />
 

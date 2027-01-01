@@ -5,7 +5,7 @@ const friendsPromise = fetch("friends.json").then((res) => res.json());
 
 const Friends = () => {
   const friends = use(friendsPromise);
-  console.log(friends);
+  // console.log(friends);
   return (
     <div>
       <div className="grid grid-cols-4 gap-4">
