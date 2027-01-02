@@ -13,14 +13,17 @@ export const router = createBrowserRouter([
       {
         index: true,
         element: <Home />,
+        loader: () => fetch("/friends.json"),
       },
       {
         path: "friendDetails/:ID",
         element: <FriendDetails />,
+        loader: () => fetch("/friends.json"),
       },
       {
         path: '/timeline',
         element: <Timeline />,
+        loader: () => fetch("/friends.json"),
       },
       
     ],

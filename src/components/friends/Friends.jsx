@@ -1,10 +1,13 @@
-import { use } from "react";
+// import { use } from "react";
 import FriendsCard from "../friendsCard/FriendsCard";
+import { useLoaderData } from "react-router";
 
-const friendsPromise = fetch("/friends.json").then((res) => res.json());
+// const friendsPromise = fetch("/friends.json").then((res) => res.json());
 
 const Friends = () => {
-  const friends = use(friendsPromise);
+  // const friends = use(friendsPromise);
+  const friends  = useLoaderData()
+
   // console.log(friends);
   return (
     <div>
