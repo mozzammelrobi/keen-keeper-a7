@@ -19,15 +19,18 @@ export const router = createBrowserRouter([
         path: "friendDetails/:ID",
         element: <FriendDetails />,
         loader: () => fetch("/friends.json"),
+        hydrateFallbackElement: (
+          <div className="flex min-h-screen items-center justify-center">
+            <span className="loading loading-spinner loading-lg"></span>
+          </div>
+        ),
       },
       {
-        path: '/timeline',
+        path: "/timeline",
         element: <Timeline />,
         loader: () => fetch("/friends.json"),
       },
-      
     ],
     errorElement: <ErrorPage />,
-    
   },
 ]);
