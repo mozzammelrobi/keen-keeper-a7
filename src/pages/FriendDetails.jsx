@@ -1,17 +1,18 @@
-import { use, useContext, useState } from "react";
+import { useContext } from "react";
 import { LuMessageSquareMore, LuPhoneCall, LuVideo } from "react-icons/lu";
 import {
   RiArchiveLine,
   RiDeleteBinLine,
   RiNotificationSnoozeLine,
 } from "react-icons/ri";
-import { useParams } from "react-router";
+import { useLoaderData, useParams } from "react-router";
 import { TimelineContex } from "../context/TimelineContex";
 
-const friendsPromise = fetch("/friends.json").then((res) => res.json());
+// const friendsPromise = fetch("/friends.json").then((res) => res.json());
 
 const FriendDetails = () => {
-  const friends = use(friendsPromise);
+  // const friends = use(friendsPromise);
+  const friends = useLoaderData();
   const { ID } = useParams();
 
   const theFriend = friends.find((frind) => frind.id === Number(ID));
